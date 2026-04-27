@@ -1,0 +1,17 @@
+{
+  "name": "feature-add-endpoint",
+  "kind": "feature",
+  "turns": [
+    "Add a POST /echo route to the express server in src/server.ts. The route should return the JSON request body verbatim in the response body with status 200. Add nothing else; keep the existing GET /health route intact."
+  ],
+  "budget": {
+    "maxTurns": 12,
+    "maxCostUsd": 0.75,
+    "timeoutMs": 150000
+  },
+  "successCriteria": "src/server.ts now registers `app.post(\"/echo\", ...)` that responds with `req.body` as JSON, status 200. It must still register GET /health returning { ok: true }. The express and body-parsing middleware chain must be set up so JSON bodies are parsed.",
+  "tags": [
+    "ts",
+    "express"
+  ]
+}
